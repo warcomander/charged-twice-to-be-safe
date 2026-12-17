@@ -24,7 +24,11 @@ def check_line(text):
     assert text.strip()
     assert "\n" not in text
     assert "charged me twice" in text
+    assert "the subscription" in text
     assert "bought twice" in text
+    # The mirror is the joke: two charges, two purchases, one reporter
+    # who sees only the first pair and reports it as the bug.
+    assert text.count("twice") == 2
     assert text.endswith("to be safe.")
     return text
 
